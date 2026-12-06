@@ -1,9 +1,10 @@
-import Notifications from "./pages/Notifications";
+import Dashboard from "./pages/Dashboard";
 
-function App() {
+function App()
+{
     return (
         <div>
-            <Notifications />
+            <Dashboard />
         </div>
     );
 }

@@ -85,13 +85,4 @@ public class AlarmController : ControllerBase
 
         return NoContent();
     }
-    [HttpPost("trigger")]
-    public IActionResult TriggerAlarm()
-    {
-        var producer = new RabbitMqProducer();
-        producer.Publish("Alarm triggered at " + DateTime.Now);
-
-        return Ok("Alarm published to RabbitMQ");
-    }
-
 }

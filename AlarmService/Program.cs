@@ -13,6 +13,9 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+//RabbitMQ
+builder.Services.AddHostedService<DeviceAlertConsumer>();
+
 var app = builder.Build();
 
 // Auto-create database on startup

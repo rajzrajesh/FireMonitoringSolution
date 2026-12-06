@@ -10,10 +10,12 @@ namespace DeviceService.Controllers;
 public class DeviceController : ControllerBase
 {
     private readonly DeviceDbContext _context;
+    private readonly DeviceAlertPublisher _alertPublisher;
 
-    public DeviceController(DeviceDbContext context)
+    public DeviceController(DeviceDbContext context, DeviceAlertPublisher alertPublisher)
     {
         _context = context;
+        _alertPublisher = alertPublisher;
     }
 
     [HttpGet]
@@ -33,6 +35,8 @@ public class DeviceController : ControllerBase
 
         if (device == null)
             return NotFound();
+
+        await _alertPublisher.PublishAsync(device);
 
         return Ok(device);
     }
@@ -86,5 +90,17 @@ public class DeviceController : ControllerBase
         await _context.SaveChangesAsync();
 
         return NoContent();
+    }
+    [HttpPost("{deviceId}/alert")]
+    public async Task<IActionResult> TriggerAlert(int deviceId)
+    {
+        var device = await _context.Devices.FindAsync(deviceId);
+
+        if (device == null)
+            return NotFound();
+
+        await _alertPublisher.PublishAsync(device);
+
+        return Ok();
     }
 }

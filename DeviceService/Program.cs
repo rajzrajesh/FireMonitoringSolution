@@ -9,6 +9,8 @@ builder.Services.AddDbContext<DeviceDbContext>(options =>
 
 builder.Services.AddControllers();
 
+builder.Services.AddSingleton<DeviceAlertPublisher>();
+
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
